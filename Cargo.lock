@@ -99,7 +99,6 @@ name = "amb-rs-lib"
 version = "1.1.0"
 dependencies = [
  "common_binary",
- "common_utils",
 ]
 
 [[package]]
@@ -305,7 +304,6 @@ dependencies = [
 name = "common_binary"
 version = "0.0.0"
 dependencies = [
- "serde",
  "serde_json",
 ]
 
@@ -334,8 +332,6 @@ name = "common_utils"
 version = "0.0.0"
 dependencies = [
  "common_binary",
- "rust-ini",
- "serde",
  "serde_json",
  "sha2",
 ]
