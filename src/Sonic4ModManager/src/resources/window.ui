@@ -252,8 +252,10 @@
               </object>
             </child>
             <child>
-              <object class="GtkLabel">
-                <property name="label"></property>
+              <object class="GtkButton">
+                <property name="label">Mod Attribution
+List</property>
+                <property name="action-name">win.show_mod_attribution</property>
                 <layout>
                   <property name="column">3</property>
                   <property name="row">0</property>

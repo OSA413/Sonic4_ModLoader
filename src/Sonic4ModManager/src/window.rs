@@ -3,7 +3,7 @@ use std::{cmp, path::Path};
 use adw::{prelude::{ActionRowExt, AdwDialogExt, AlertDialogExt}, subclass::prelude::*, ActionRow};
 use common_modloader::{mod_logic::mod_entry::ModEntry, settings, Launcher};
 use gtk::{Align, CheckButton, gio::{self, prelude::{ApplicationExt, ListModelExt, ListModelExtManual}}, glib::{self, Object, clone, object::Cast}, prelude::{ActionMapExtManual, CheckButtonExt, GtkWindowExt, ListBoxRowExt, TextViewExt, WidgetExt}};
-use crate::{buffer_formatter, installation, models::g_mod_entry::GModEntry, settings_dialog::SettingsWindow};
+use crate::{buffer_formatter, installation, mod_attribution_dialog::ModAttributionWindow, models::g_mod_entry::GModEntry, settings_dialog::SettingsWindow};
 use std::cell::RefCell;
 use std::fs;
 use rand::rng;
@@ -194,6 +194,10 @@ impl Sonic4ModManagerWindow {
         let show_settings_action = gio::ActionEntry::builder("show_settings")
             .activate(move |app: &Self, _, _| app.show_settings())
             .build();
+        
+        let show_mod_attribution_action = gio::ActionEntry::builder("show_mod_attribution")
+            .activate(move |app: &Self, _, _| app.show_mod_attribution())
+            .build();
 
         self.add_action_entries([
             mod_check_action,
@@ -207,6 +211,7 @@ impl Sonic4ModManagerWindow {
             refresh_mod_list_action,
             randomize_mod_list_action,
             show_settings_action,
+            show_mod_attribution_action,
         ]);
     }
 
@@ -288,6 +293,10 @@ impl Sonic4ModManagerWindow {
         });
         self.imp().mod_store.remove_all();
         self.imp().mod_store.extend_from_slice(&result);
+    }
+
+    fn show_mod_attribution(&self) {
+        ModAttributionWindow::new().present();
     }
 
     fn show_first_time_dialog(&self) {

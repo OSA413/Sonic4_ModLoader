@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <template class="ModAttribution" parent="GtkApplicationWindow">
+    <property name="title">Mod Attribution List</property>
+    <property name="width-request">140</property>
+    <property name="height-request">200</property>
+    <!-- Linux Mint 22.3 provides libadwaita 1.5 -->
+    <!-- but AdwMultiLayoutView was introduced only in 1.6 -->
+    <!-- Return this block back as it was in 2026 (v0.5.0) in 2030, idk -->
+    <child type="titlebar">
+      <object class="GtkHeaderBar">
+        <property name="show-title-buttons">false</property>
+        <property name="title-widget">
+          <object class="GtkBox">
+            <child>
+              <object class="GtkLabel">
+                <property name="label" translatable="yes">Mod Attribution List</property>
+                <property name="single-line-mode">True</property>
+                <property name="ellipsize">end</property>
+                <property name="width-chars">5</property>
+                <style>
+                  <class name="title"/>
+                </style>
+              </object>
+            </child>
+          </object>
+        </property>
+        <child type="end">
+          <object class="GtkButton">
+            <property name="label" translatable="yes">Close</property>
+            <property name="action-name">win.close</property>
+            <style>
+              <class name="suggested-action"/>
+            </style>
+          </object>
+        </child>
+        <child type="end">
+          <object class="GtkButton">
+            <property name="label" translatable="yes">Copy</property>
+            <property name="action-name">win.copy</property>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+        <property name="spacing">8</property>
+        <child>
+          <object class="GtkLabel">
+            <property name="max-width-chars">48</property>
+            <property name="label" translatable="yes">Please, note that this list if only for reference. Please, double check that all of the authors are properly attributed (for example, the list of authors may be inclomplete or with outdated author names).</property>
+            <property name="wrap">true</property>
+            <property name="wrap-mode">word-char</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkScrolledWindow">
+            <property name="width-request">140</property>
+            <property name="height-request">300</property>
+            <child>
+              <object class="GtkBox">
+                <property name="orientation">vertical</property>
+                <property name="spacing">8</property>
+                <child>
+                  <object class="GtkFrame">
+                    <child>
+                      <object class="GtkScrolledWindow" id="scrollView">
+                        <property name="height-request">160</property>
+                        <child>
+                          <object class="GtkTextView" id="mod_attribution_list">
+                            <property name="wrap-mode">word-char</property>
+                            <property name="editable">false</property>
+                            <property name="width-request">-1</property>
+                            <property name="height-request">160</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+  </template>
+</interface>

@@ -2,6 +2,7 @@ mod application;
 mod window;
 mod models;
 mod settings_dialog;
+mod mod_attribution_dialog;
 mod installation;
 mod buffer_formatter;
 
