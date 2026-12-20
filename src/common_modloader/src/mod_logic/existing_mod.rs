@@ -29,7 +29,7 @@ impl ExistingMod {
                     let enabled_mod = folder_content.remove(index);
                     result.push(ExistingMod::new(enabled_mod.path, true));
                 },
-                None => println!("Mod [{}] is in mods.ini but doesn't exists in the mods folder", mod_dummy.path),
+                None => eprintln!("Mod [{}] is in mods.ini but doesn't exists in the mods folder", mod_dummy.path),
             }
         }
         for mod_dummy in folder_content {

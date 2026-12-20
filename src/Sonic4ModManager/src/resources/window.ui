@@ -253,8 +253,13 @@
             </child>
             <child>
               <object class="GtkButton">
-                <property name="label">Mod Attribution
+                <property name="child">
+                  <object class="GtkLabel">
+                    <property name="justify">center</property>
+                    <property name="label">Mod Attribution
 List</property>
+                  </object>
+                </property>
                 <property name="action-name">win.show_mod_attribution</property>
                 <layout>
                   <property name="column">3</property>

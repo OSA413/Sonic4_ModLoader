@@ -1,4 +1,5 @@
 use adw::subclass::prelude::*;
+use common_modloader::mod_logic::mod_entry::ModEntry;
 use gtk::{gio::{self, prelude::ActionMapExtManual}, glib, prelude::{GtkWindowExt, TextViewExt}};
 
 mod imp {
@@ -70,12 +71,29 @@ impl ModAttributionWindow {
     }
 
     fn copy_to_clipboard(&self) {
-
+        self.imp().mod_attribution_list.emit_select_all(true);
+        self.imp().mod_attribution_list.emit_copy_clipboard();
     }
 
     fn load_mod_list(&self) {
         let buffer_builder = gtk::TextBuffer::builder();
-        let buffer_builder = buffer_builder.text("Hello world!");
+        let mut attribution_text = "".to_string();
+        let mods = ModEntry::load("mods");
+
+        for mmod in mods {
+            if !mmod.enabled {
+                continue;
+            }
+            let real_title_of_the_mod = mmod.title.unwrap_or(mmod.path);
+            attribution_text.push_str("* ");
+            attribution_text.push_str(&real_title_of_the_mod.into_boxed_str());
+            mmod.authors.map(|authors| attribution_text.push_str(&format!(" by {}", authors).into_boxed_str()));
+            attribution_text.push_str("\n");
+        }
+        if attribution_text.is_empty() {
+            attribution_text.push_str("No mods enabled.");
+        }
+        let buffer_builder = buffer_builder.text(attribution_text);
         self.imp().mod_attribution_list.set_buffer(Some(&buffer_builder.build()));
     }
 
@@ -84,7 +102,7 @@ impl ModAttributionWindow {
             .activate(move |app: &Self, _, _| {app.close();})
             .build();
 
-        let copy_action = gio::ActionEntry::builder("save")
+        let copy_action = gio::ActionEntry::builder("copy")
             .activate(move |app: &Self, _, _| {app.copy_to_clipboard();})
             .build();
 
